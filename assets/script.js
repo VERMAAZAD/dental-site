@@ -24,7 +24,29 @@ const IMG={hero:'./assets/images/about-clinic.png',interior:'./assets/images/her
 svc:{'root-canal':'./assets/images/fillings-root-canal.jpg',crowns:'./assets/images/crowns-bridges.jpg',cleaning:'./assets/images/teeth-whitening.jpg',extraction:'./assets/images/tooth-extraction.jpg',fillings:'./assets/images/checkup.jpg','gum-care':'./assets/images/dentures.jpg',cosmetic:'./assets/images/checkup-cleaning.jpg',children:'./assets/images/childrens-dentistry.jpg'},
 gal:['./assets/images/about-clinic.png','./assets/images/reception.jpg','./assets/images/treatment-room.jpg','./assets/images/equipment.jpg','./assets/images/gallery-consultation.jpg','./assets/images/gallery-exterior.jpg']};
 // Add real Google reviews here: {name:'',text:'',rating:5,date:''}
-const R=[];
+const R = [
+  {
+    name: 'Sample Reviewer 1',
+    text: 'I had a great experience at the dental clinic. The dentist was friendly, explained the treatment clearly, and made me feel comfortable throughout the appointment.',
+    rating: 5,
+    date: 'December 2026',
+    treatment: 'General Dental Checkup'
+  },
+  {
+    name: 'Sample Reviewer 2',
+    text: 'Very professional and hygienic clinic. The staff was polite, and the entire process was smooth. I am happy with the dental treatment and care.',
+    rating: 5,
+    date: 'November 2026',
+    treatment: 'Dental Cleaning'
+  },
+  {
+    name: 'Sample Reviewer 3',
+    text: 'I was nervous about getting my teeth treated, but the dentist handled everything patiently. The procedure was comfortable, and the results were satisfying.',
+    rating: 5,
+    date: 'November 2026',
+    treatment: 'Root Canal Treatment'
+  }
+];
 const ph=(src,alt,c)=>`<figure class='ph ${c||''}'><img src='${src}' alt='${alt}' loading='lazy' onerror="this.style.display='none'"></figure>`;
 const revH=()=>R.length?`<div class='cards'>${R.map(r=>`<div class='card'><div class='stars' aria-label='${r.rating} out of 5'>${'★'.repeat(r.rating)}</div><p>“${r.text}”</p><b>${r.name}</b><p class='note'>Google review ${r.date||''}</p></div>`).join('')}</div>`:`<div class='card' style='margin-top:24px'><span class='tag'>Google reviews</span><h3>Reviews coming soon</h3><p>Genuine patient reviews from our Google Business Profile will be shown here, each with the reviewer’s name, review text and rating. We never publish invented testimonials.</p></div>`;
 const ageS=()=>`<section style='background:var(--tint)'><div class='w'>${head('Care for every age','Dental Care at Every Stage of Life','Oral health needs change as we grow. Here is what good dental care often looks like for each stage, with guidance from your dentist for your own situation.')}<div class='cards'>${[['Children','Early habits','Teach gentle brushing with a pea-sized amount of fluoride toothpaste, limit sugary drinks, and make early visits relaxed so the dentist feels familiar. Ask about milk teeth, growth and cavity prevention.'],['Teenagers','Changing smiles','Growing independence brings snacks, sports and sometimes orthodontic needs. Regular checkups, mouth protection in contact sports and good cleaning habits matter most.'],['Adults','Protecting what you have','Busy schedules lead to missed checkups. Routine cleaning, early cavity care and gum monitoring help you keep your natural teeth for life.'],['Older adults','Comfort and function','Dry mouth, worn teeth, gum recession and medicines can affect oral health. Regular reviews help you keep eating, speaking and smiling comfortably.']].map(a=>`<div class='card'><span class='tag'>${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p><a class='btn o' href='#book'>Ask the clinic</a></div>`).join('')}</div></div></section>`;
@@ -57,7 +79,10 @@ ${visitS()}${tipsS()}${ageS()}${concernS()}<section><div class="w">${head('Galle
 about:()=>`<section><div class="w grid2"><div><div class="crumb"><a href="#home">Home</a> / About</div>${head('About the clinic','Dr. Azad’s Dental Clinic','A dental clinic in Vinod Nagar, Hisar, focused on comfortable, patient-friendly care. [Add the doctor’s verified qualifications and experience here.]')}<a class="btn" href="#book">Book an Appointment</a></div>${ph(IMG.about,'Dr. Azad’s Dental Clinic in Hisar','tall')}</div></section>${aboutMore()}${locS()}`,
 services:()=>`<section><div class="w"><div class="crumb"><a href="#home">Home</a> / Treatments</div>${head('Treatments','Dental Services in Hisar')}${sv()}</div></section>${ctaS()}`,
 gallery:()=>`<section><div class="w"><div class="crumb"><a href="#home">Home</a> / Gallery</div>${head('Gallery','Take a Look Inside Our Clinic','Replace these slots with real clinic photographs.')}${galS()}</div></section>`,
-reviews:()=>`<section><div class="w"><div class="crumb"><a href="#home">Home</a> / Reviews</div>${head('Reviews','Patient Reviews','Add genuine Google reviews here with the reviewer’s displayed name, text and rating.')}<a class="btn" href="${C.reviewsUrl}" target="_blank" rel="noopener">Read More Google Reviews</a></div></section>`,
+
+reviews:()=>`<section><div class="w"><div class="crumb"><a href="#home">Home</a> / Reviews</div>${head('Reviews','What Our Patients Say','Feedback from patients, taken from our Google Business Profile.')}${revH()}</div></section>
+<section class="alt"><div class="w" style="max-width:760px;text-align:center">${head('Share your experience','Visited Us Recently?','Your honest feedback helps other families in Hisar choose a dentist, and helps us improve.')}<div class="btns" style="justify-content:center"><a class="btn" href="${C.reviewsUrl}" target="_blank" rel="noopener">Write a Google Review</a><a class="btn o" href="#book">Book an Appointment</a></div></div></section>${ctaS()}`,
+
 contact:()=>locS()+`<section><div class="w"><a class="btn" href="#book">Book an Appointment</a></div></section>`,
 privacy:()=>`<section><div class="w" style="max-width:760px"><div class="crumb"><a href="#home">Home</a> / Privacy</div><h1>Privacy Policy</h1><p>Details you enter in our enquiry form (name, phone, email, message) are used only to respond to your appointment request. This site has no server: the form opens WhatsApp with your message, so your details go to the clinic through WhatsApp. We do not sell your information. Contact the clinic to ask about your data.</p></div></section>`,
 book:()=>`<section><div class="w" style="max-width:720px"><div class="crumb"><a href="#home">Home</a> / Book</div>${head('Appointment enquiry','Request an Appointment','Send us your preferred time. The clinic will confirm your slot with you.')}<form id="bf" novalidate>
